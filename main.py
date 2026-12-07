@@ -21,8 +21,16 @@ def main() -> None:
     output_dir = os.path.dirname(OUTPUT_PATH)
     if output_dir:
         os.makedirs(output_dir, exist_ok=True)
+    if not 1 <= len(EXCUSE) <= 120:
+        raise ValueError(
+            "excuse must be 1-120 characters, got {}".format(len(EXCUSE))
+        )
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(EXCUSE + "\n")
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    if written != EXCUSE + "\n":
+        raise ValueError("read-back mismatch: entry.txt does not match the excuse")
     print("Wrote {} characters to {}".format(len(EXCUSE), OUTPUT_PATH))
 
 
